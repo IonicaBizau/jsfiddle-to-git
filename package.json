@@ -57,6 +57,7 @@
     "resources/",
     "menu/",
     "cli.js",
+    "run.sh",
     "index.js",
     "index.d.ts",
     "bloggify.js",

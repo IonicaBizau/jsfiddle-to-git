@@ -6,6 +6,17 @@ then
     exit 0
 fi
 
+# Resolve the directory where this script lives (following symlinks,
+# e.g. when installed globally via npm)
+SOURCE="${BASH_SOURCE[0]}"
+while [ -h "$SOURCE" ]
+do
+    DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+    SOURCE="$(readlink "$SOURCE")"
+    [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+
 # Create the new directory
 read -p "Enter the project name: " FULL_PATH_TO_PROJECT
 while [ "$FULL_PATH_TO_PROJECT" = "" ]
@@ -38,7 +49,7 @@ done
 OUTPUT=""
 while [ "$OUTPUT" = "" ]
 do
-    OUTPUT=`node index.js $JSFIDDLE_ID $FULL_PATH_TO_PROJECT`
+    OUTPUT=`node "$SCRIPT_DIR/index.js" $JSFIDDLE_ID $FULL_PATH_TO_PROJECT`
     echo $OUTPUT
     cd $FULL_PATH_TO_PROJECT
     git add .

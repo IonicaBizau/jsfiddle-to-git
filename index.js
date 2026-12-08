@@ -1,6 +1,6 @@
 // dependencies
 var JSFiddleApi = require ("jsfiddle-api")
-  , config      = require ("./config")
+  , config      = require (process.cwd () + "/config.json")
   , fs          = require ("fs")
   ;
 
